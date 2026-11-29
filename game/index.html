@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Yard — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #101623; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  #topbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 5;
+    display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    background: rgba(13, 20, 34, 0.92); color: #e8f2fb;
+    border-bottom: 2px solid #ffb703; box-sizing: border-box;
+  }
+  .brand { display: flex; flex-direction: column; line-height: 1.05; }
+  .brand strong { font-size: 19px; letter-spacing: 1.5px; color: #ffd94d; }
+  .brand span { font-size: 11px; color: #9db8d2; letter-spacing: 0.6px; }
+  .modes { display: flex; gap: 6px; margin-left: 8px; }
+  #topbar button {
+    background: #1d2c44; color: #dbe9f7; border: 1px solid #38506e; border-radius: 8px;
+    padding: 7px 12px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  #topbar button:hover { background: #27395a; }
+  #topbar button.on { background: #ffb703; border-color: #ffb703; color: #23180a; }
+  .yard-controls { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  #budget { font-size: 13.5px; font-weight: 700; color: #a5e08d; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  #budget.low { color: #ff9a7a; }
+  #boomBtn { background: #a52a21 !important; border-color: #d9534f !important; color: #ffe9e5 !important; }
+
+  #palette {
+    position: fixed; top: 64px; left: 10px; z-index: 5; width: 158px;
+    background: rgba(13, 20, 34, 0.88); border: 1px solid #38506e; border-radius: 12px;
+    padding: 10px; color: #e8f2fb; box-sizing: border-box;
+  }
+  .pal-title { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; color: #9db8d2; margin: 2px 0 7px; text-transform: uppercase; }
+  .pal-sub { letter-spacing: 0; text-transform: none; font-weight: 500; color: #6f8dab; }
+  #palette button {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    background: #1d2c44; color: #dbe9f7; border: 1px solid #38506e; border-radius: 8px;
+    padding: 6px 9px; margin-bottom: 5px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: left;
+  }
+  #palette button:hover { background: #27395a; }
+  #palette button.on { background: #2e86e4; border-color: #2e86e4; color: #fff; }
+  #palette button em { font-style: normal; font-size: 11px; color: #ffd94d; font-weight: 800; }
+  #tools { margin-bottom: 10px; }
+
+  #toast {
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 6;
+    background: rgba(24, 32, 44, 0.92); color: #ffe9a8; border: 1px solid #ffb703;
+    padding: 8px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600;
+    transition: opacity 0.25s; pointer-events: none;
+  }
+  #toast.hidden { opacity: 0; }
+  #hintbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 8px 16px;
+    background: rgba(13, 20, 34, 0.9); color: #cfe2f2; font-size: 14px; text-align: center;
+    border-top: 1px solid #38506e; box-sizing: border-box;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Gravity Yard: a physics sandbox. Build with parts, link them, light rockets and bombs, and complete the challenges."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="ui"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
